@@ -109,9 +109,9 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:.85rem}
       <li><b>お〜</b> — prefiks hormat, dipakai untuk hal milik lawan bicara, contoh [お]国 (negara asal Anda).</li>
     </ol>
   </div>
-  <div class="card">
+   <div class="card">
     <h2>IV. Informasi Umum — Denah Toserba (デパート)</h2>
-    <div id="floorList"></div>
+    <img src="denah-toserba.jpg" alt="Denah lantai toserba" style="width:100%;border-radius:10px">
   </div>
   <div class="card">
     <h2>Percakapan: Minta ini!</h2>
@@ -220,13 +220,12 @@ function renderQuestion(){
   const box=document.getElementById('quizBox');
   const item=quiz[qIndex];
   let html=`<p><small>Soal ${qIndex+1} dari ${quiz.length}</small></p><h2>${item.q}</h2>`;
-  if(item.visual==='floors'){
-    html+=`<div class="mini-floor" id="miniFloor"></div>`;
+   if(item.visual==='floors'){
+    html+=`<img src="denah-toserba.jpg" alt="Denah lantai toserba" style="width:100%;border-radius:10px;margin:10px 0">`;
   }
   if(item.type==='mc'){
     html+=item.opt.map((o,i)=>`<button class="option" data-i="${i}">${o}</button>`).join('');
     box.innerHTML=html;
-    if(item.visual==='floors') renderFloors(document.getElementById('miniFloor'));
     box.querySelectorAll('.option').forEach(btn=>{
       btn.onclick=()=>{
         answers[qIndex]=parseInt(btn.dataset.i);
